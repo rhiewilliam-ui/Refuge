@@ -1,0 +1,108 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #222;
+    background: #f5f5f5;
+}
+
+.bandeau-exercice {
+    background: #d00;
+    color: #fff;
+    text-align: center;
+    font-weight: bold;
+    padding: 4px;
+}
+
+header {
+    background: #1f4e79;
+    color: #fff;
+    padding: 10px;
+}
+
+header h1 {
+    margin: 0 0 6px 0;
+    font-size: 1.4em;
+}
+
+nav a {
+    color: #fff;
+    margin-right: 12px;
+}
+
+main {
+    padding: 10px;
+}
+
+section {
+    background: #fff;
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+h2 {
+    margin-top: 0;
+    font-size: 1.1em;
+}
+
+
+label {
+    display: block;
+    margin-top: 10px;
+}
+
+input,
+button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    font-size: 1em;
+}
+
+
+#carte {
+    height: 350px;
+}
+
+
+ul {
+    padding-left: 0;
+    list-style: none;
+}
+
+.vide {
+    color: #777;
+}
+
+footer {
+    text-align: center;
+    padding: 10px;
+    font-size: 0.9em;
+}
+
+
+@media (min-width: 800px) {
+    main {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 10px;
+    }
+
+    section {
+        margin-bottom: 0;
+    }
+
+    #zone-carte {
+        grid-column: 2;
+        grid-row: 1 / span 4;
+    }
+
+    #carte {
+        height: 600px;
+    }
+}
