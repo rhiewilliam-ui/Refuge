@@ -1,0 +1,15 @@
+.plan ul {
+    padding-left: 18px;
+}
+
+.plan li {
+    margin: 4px 0;
+}
+
+@media (min-width: 800px) {
+    .plan {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+    }
+}
