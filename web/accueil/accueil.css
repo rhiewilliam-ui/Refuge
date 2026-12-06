@@ -1,0 +1,23 @@
+.carte-grande {
+    height: 380px;
+}
+
+@media (min-width: 800px) {
+    .accueil {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 10px;
+        align-items: start;
+    }
+
+    .accueil .bloc-carte {
+        grid-column: 2;
+        grid-row: 1;
+        position: sticky;
+        top: 10px;
+    }
+
+    .carte-grande {
+        height: 560px;
+    }
+}
