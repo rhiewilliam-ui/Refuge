@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>REFUGE - Gérer les centres</title>
+    <link rel="stylesheet" href="../commun/style.css">
+</head>
+<body data-espace="agent">
+
+    <div class="bandeau-exercice">EXERCICE - prototype pédagogique</div>
+
+    <div class="barre-maquette">
+        Maquette, voir comme :
+        <select id="choix-role">
+            <option value="citoyen">Citoyen (sans compte)</option>
+            <option value="utilisateur">Utilisateur connecté</option>
+            <option value="agent">Agent</option>
+            <option value="admin">Administrateur</option>
+        </select>
+        <a href="../plan/index.html">Plan des écrans</a>
+    </div>
+
+    <header>
+        <a href="../accueil/index.html" class="logo">REFUGE</a>
+        <button type="button" id="btn-menu" class="btn-menu">Menu</button>
+        <nav id="menu"></nav>
+    </header>
+
+    <main>
+<section id="page-a-centres">
+        <div class="bloc">
+            <div class="titre-ligne">
+                <h2>Gérer les centres</h2>
+                <a href="../a-centre-form/index.html" class="btn btn-principal btn-petit">+ Ajouter un centre</a>
+            </div>
+            <label class="case"><input type="checkbox" id="f-obsoletes"> Voir seulement les centres à mettre à jour</label>
+            <table>
+                <thead><tr><th>Centre</th><th>Commune</th><th>État</th><th>Places</th><th>Mise à jour</th><th>Actions</th></tr></thead>
+                <tbody id="tab-centres"></tbody>
+            </table>
+        </div>
+    </section>
+    </main>
+
+    <footer>
+        <a href="../confidentialite/index.html">Mentions légales et confidentialité</a> · Données fictives
+    </footer>
+
+    <div id="toast" class="toast" hidden></div>
+
+    <script src="../commun/donnees.js"></script>
+    <script src="../commun/commun.js"></script>
+    <script src="a-centres.js"></script>
+</body>
+</html>

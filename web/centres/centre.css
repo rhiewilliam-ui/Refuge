@@ -1,0 +1,19 @@
+.jauge {
+    height: 10px;
+    background: #e0e0e0;
+    margin-bottom: 8px;
+}
+
+.jauge div {
+    height: 100%;
+    background: #ef6c00;
+}
+
+.services {
+    list-style: none;
+    padding: 0;
+}
+
+.services .oui { color: #2e7d32; }
+.services .non { color: #999; }
+

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>REFUGE - Fiche centre</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="../commun/style.css">
+    <link rel="stylesheet" href="centre.css">
+</head>
+<body>
+
+    <div class="bandeau-exercice">EXERCICE - prototype pédagogique</div>
+
+    <div class="barre-maquette">
+        Maquette, voir comme :
+        <select id="choix-role">
+            <option value="citoyen">Citoyen (sans compte)</option>
+            <option value="utilisateur">Utilisateur connecté</option>
+            <option value="agent">Agent</option>
+            <option value="admin">Administrateur</option>
+        </select>
+        <a href="../plan/index.html">Plan des écrans</a>
+    </div>
+
+    <header>
+        <a href="../accueil/index.html" class="logo">REFUGE</a>
+        <button type="button" id="btn-menu" class="btn-menu">Menu</button>
+        <nav id="menu"></nav>
+    </header>
+
+    <main>
+<section id="page-centre">
+        <a href="../accueil/index.html" class="retour">&larr; Retour</a>
+        <div class="bloc">
+            <div class="titre-ligne">
+                <h2 id="c-nom"></h2>
+                <span id="c-etat"></span>
+            </div>
+            <p id="c-fraicheur"></p>
+            <div class="deux-colonnes">
+                <div>
+                    <p id="c-adresse"></p>
+                    <p><strong>Places disponibles :</strong> <span id="c-places"></span></p>
+                    <div class="jauge"><div id="c-jauge"></div></div>
+                    <h3>Services</h3>
+                    <ul id="c-services" class="services"></ul>
+                    <p id="c-distance"></p>
+                    <button type="button" class="btn" id="btn-favori">☆ Ajouter aux favoris</button>
+                </div>
+                <div id="carte-centre" class="carte"></div>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <footer>
+        <a href="../confidentialite/index.html">Mentions légales et confidentialité</a> · Données fictives
+    </footer>
+
+    <div id="toast" class="toast" hidden></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="../commun/donnees.js"></script>
+    <script src="../commun/commun.js"></script>
+    <script src="centre.js"></script>
+</body>
+</html>
