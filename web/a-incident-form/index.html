@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>REFUGE - Déclarer un incendie</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="../commun/style.css">
+</head>
+<body data-espace="agent">
+
+    <div class="bandeau-exercice">EXERCICE - prototype pédagogique</div>
+
+    <div class="barre-maquette">
+        Maquette, voir comme :
+        <select id="choix-role">
+            <option value="citoyen">Citoyen (sans compte)</option>
+            <option value="utilisateur">Utilisateur connecté</option>
+            <option value="agent">Agent</option>
+            <option value="admin">Administrateur</option>
+        </select>
+        <a href="../plan/index.html">Plan des écrans</a>
+    </div>
+
+    <header>
+        <a href="../accueil/index.html" class="logo">REFUGE</a>
+        <button type="button" id="btn-menu" class="btn-menu">Menu</button>
+        <nav id="menu"></nav>
+    </header>
+
+    <main>
+<section id="page-a-incident-form">
+        <a href="../a-incidents/index.html" class="retour">&larr; Retour aux incidents</a>
+        <form class="bloc formulaire-simule" data-message="Incendie enregistré (simulation).">
+            <h2>Déclarer un incendie</h2>
+            <p class="alerte-doublon" id="doublon" hidden>⚠ Un incendie est déjà déclaré à moins de 5 km : « Feu de forêt de Crécy ». Vérifiez avant d'enregistrer.</p>
+            <div class="deux-colonnes">
+                <div>
+                    <label for="fi-titre">Titre</label>
+                    <input type="text" id="fi-titre" maxlength="100" required>
+                    <label for="fi-type">Type</label>
+                    <select id="fi-type">
+                        <option value="FEU_FORET">Feu de forêt</option>
+                        <option value="FEU_CULTURES">Feu de cultures</option>
+                        <option value="FEU_HABITATION">Feu d'habitation</option>
+                        <option value="FEU_INDUSTRIEL">Feu industriel</option>
+                        <option value="AUTRE">Autre</option>
+                    </select>
+                    <label for="fi-niveau">Niveau</label>
+                    <select id="fi-niveau">
+                        <option value="FAIBLE">Faible</option>
+                        <option value="MODERE">Modéré</option>
+                        <option value="ELEVE">Élevé</option>
+                        <option value="CRITIQUE">Critique</option>
+                    </select>
+                    <label for="fi-statut">Statut</label>
+                    <select id="fi-statut">
+                        <option value="EN_COURS">En cours</option>
+                        <option value="MAITRISE">Maîtrisé</option>
+                        <option value="CLOS">Clos</option>
+                    </select>
+                    <label for="fi-debut">Début</label>
+                    <input type="datetime-local" id="fi-debut" required>
+                    <label for="fi-surface">Surface (ha)</label>
+                    <input type="number" id="fi-surface" min="0.01" step="0.01">
+                    <label for="fi-description">Description</label>
+                    <textarea id="fi-description" rows="3" maxlength="2000"></textarea>
+                </div>
+                <div>
+                    <p><strong>Zone de danger :</strong> cliquez sur la carte pour ajouter un cercle.</p>
+                    <label for="fi-rayon">Rayon du prochain cercle (km)</label>
+                    <input type="number" id="fi-rayon" min="0.1" step="0.1" value="2">
+                    <div id="carte-incident-form" class="carte"></div>
+                    <p id="nb-cercles" class="aide">Aucun cercle.</p>
+                    <button type="button" class="btn" id="btn-effacer-cercles">Effacer les cercles</button>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-principal">Enregistrer l'incendie</button>
+        </form>
+    </section>
+    </main>
+
+    <footer>
+        <a href="../confidentialite/index.html">Mentions légales et confidentialité</a> · Données fictives
+    </footer>
+
+    <div id="toast" class="toast" hidden></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="../commun/donnees.js"></script>
+    <script src="../commun/commun.js"></script>
+    <script src="a-incident-form.js"></script>
+</body>
+</html>
