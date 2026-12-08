@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>REFUGE - Confidentialité</title>
+    <link rel="stylesheet" href="../commun/style.css">
+</head>
+<body>
+
+    <div class="bandeau-exercice">EXERCICE - prototype pédagogique</div>
+
+    <div class="barre-maquette">
+        Maquette, voir comme :
+        <select id="choix-role">
+            <option value="citoyen">Citoyen (sans compte)</option>
+            <option value="utilisateur">Utilisateur connecté</option>
+            <option value="agent">Agent</option>
+            <option value="admin">Administrateur</option>
+        </select>
+        <a href="../plan/index.html">Plan des écrans</a>
+    </div>
+
+    <header>
+        <a href="../accueil/index.html" class="logo">REFUGE</a>
+        <button type="button" id="btn-menu" class="btn-menu">Menu</button>
+        <nav id="menu"></nav>
+    </header>
+
+    <main>
+<section id="page-confidentialite">
+        <div class="bloc">
+            <h2>Confidentialité et mentions légales</h2>
+            <p>REFUGE est un prototype pédagogique (SAÉ, IUT d'Amiens). Les données affichées sont fictives.</p>
+            <ul>
+                <li>Votre position sert seulement au calcul des distances : elle n'est jamais enregistrée.</li>
+                <li>Un compte ne demande qu'une adresse e-mail et un mot de passe.</li>
+                <li>Les besoins particuliers ne sont enregistrés qu'avec votre accord.</li>
+                <li>Vous pouvez modifier, exporter ou supprimer vos données depuis « Mon compte ».</li>
+            </ul>
+        </div>
+    </section>
+    </main>
+
+    <footer>
+        <a href="../confidentialite/index.html">Mentions légales et confidentialité</a> · Données fictives
+    </footer>
+
+    <div id="toast" class="toast" hidden></div>
+
+    <script src="../commun/donnees.js"></script>
+    <script src="../commun/commun.js"></script>
+</body>
+</html>

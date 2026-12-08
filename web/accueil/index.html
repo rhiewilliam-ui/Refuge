@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>REFUGE - Centres d'accueil</title>
+    <!-- Leaflet (carte) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    
+    <div class="bandeau-exercice"> test bandeau rouge</div>
+
+    <header>
+        <h1>REFUGE</h1>
+        <nav>
+            <a href="#">Alertes</a>
+            <a href="#">Connexion</a>
+            <a href="#">Agent / Admin</a>
+        </nav>
+    </header>
+
+    <main>
+        
+        <section id="recherche">
+            <h2>Trouver un hébergement</h2>
+            <button type="button" id="btn-position">Utiliser ma position</button>
+            <form id="form-commune">
+                <label for="commune">Adresse ou commune</label>
+                <input type="text" id="commune" name="commune" placeholder="ex : Amiens">
+                <button type="submit">Rechercher</button>
+            </form>
+            <p id="message"></p>
+        </section>
+
+        
+        <section id="zone-carte">
+            <div id="carte"></div>
+            
+            <div id="legende"></div>
+        </section>
+
+        
+        <section id="liste">
+            <h2>Centres d'accueil</h2>
+            <ul id="liste-centres">
+                <li class="vide">Aucune recherche pour le moment.</li>
+            </ul>
+        </section>
+
+       
+        <section id="fiche" hidden>
+            <h2 id="fiche-nom">Nom du centre</h2>
+            <div id="fiche-contenu"></div>
+        </section>
+
+        <section id="alertes">
+            <h2>Alertes de votre secteur</h2>
+            <ul id="liste-alertes">
+                <li class="vide">Aucune alerte.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <a href="#">Mentions légales</a> · <a href="#">Confidentialité</a>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
