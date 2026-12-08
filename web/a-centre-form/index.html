@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>REFUGE - Centre</title>
+    <link rel="stylesheet" href="../commun/style.css">
+</head>
+<body data-espace="agent">
+
+    <div class="bandeau-exercice">EXERCICE - prototype pédagogique</div>
+
+    <div class="barre-maquette">
+        Maquette, voir comme :
+        <select id="choix-role">
+            <option value="citoyen">Citoyen (sans compte)</option>
+            <option value="utilisateur">Utilisateur connecté</option>
+            <option value="agent">Agent</option>
+            <option value="admin">Administrateur</option>
+        </select>
+        <a href="../plan/index.html">Plan des écrans</a>
+    </div>
+
+    <header>
+        <a href="../accueil/index.html" class="logo">REFUGE</a>
+        <button type="button" id="btn-menu" class="btn-menu">Menu</button>
+        <nav id="menu"></nav>
+    </header>
+
+    <main>
+<section id="page-a-centre-form">
+        <a href="../a-centres/index.html" class="retour">&larr; Retour aux centres</a>
+        <form class="bloc formulaire-simule" data-message="Centre enregistré (simulation). Date et auteur de la mise à jour enregistrés.">
+            <h2 id="titre-form-centre">Ajouter un centre</h2>
+            <div class="grille-form">
+                <div>
+                    <label for="fc-nom">Nom du centre</label>
+                    <input type="text" id="fc-nom" maxlength="100" required>
+                    <label for="fc-adresse">Adresse</label>
+                    <input type="text" id="fc-adresse" maxlength="255" required>
+                    <label for="fc-cp">Code postal</label>
+                    <input type="text" id="fc-cp" pattern="[0-9]{5}" required>
+                    <label for="fc-commune">Commune</label>
+                    <select id="fc-commune"></select>
+                    <label for="fc-lat">Latitude</label>
+                    <input type="number" id="fc-lat" step="0.000001">
+                    <label for="fc-lon">Longitude</label>
+                    <input type="number" id="fc-lon" step="0.000001">
+                </div>
+                <div>
+                    <label for="fc-etat">État</label>
+                    <select id="fc-etat">
+                        <option value="OUVERT">Ouvert</option>
+                        <option value="COMPLET">Complet</option>
+                        <option value="FERME">Fermé</option>
+                    </select>
+                    <label for="fc-capacite">Capacité maximale</label>
+                    <input type="number" id="fc-capacite" min="1" required>
+                    <label for="fc-places">Places disponibles</label>
+                    <input type="number" id="fc-places" min="0" required>
+                    <fieldset class="filtres">
+                        <legend>Services</legend>
+                        <label><input type="checkbox" id="fc-pmr"> Accès PMR</label>
+                        <label><input type="checkbox" id="fc-animaux"> Animaux acceptés</label>
+                        <label><input type="checkbox" id="fc-sanitaires"> Sanitaires</label>
+                        <label><input type="checkbox" id="fc-resto"> Restauration</label>
+                    </fieldset>
+                    <p class="aide">Un centre sans place disponible passe automatiquement en « Complet ».</p>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-principal">Enregistrer</button>
+        </form>
+    </section>
+    </main>
+
+    <footer>
+        <a href="../confidentialite/index.html">Mentions légales et confidentialité</a> · Données fictives
+    </footer>
+
+    <div id="toast" class="toast" hidden></div>
+
+    <script src="../commun/donnees.js"></script>
+    <script src="../commun/commun.js"></script>
+    <script src="a-centre-form.js"></script>
+</body>
+</html>

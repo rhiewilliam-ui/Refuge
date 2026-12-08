@@ -4,71 +4,87 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>REFUGE - Centres d'accueil</title>
-    <!-- Leaflet (carte) -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../commun/style.css">
+    <link rel="stylesheet" href="accueil.css">
 </head>
 <body>
 
-    
-    <div class="bandeau-exercice"> test bandeau rouge</div>
+    <div class="bandeau-exercice">EXERCICE - prototype pédagogique</div>
+
+    <div class="barre-maquette">
+        Maquette, voir comme :
+        <select id="choix-role">
+            <option value="citoyen">Citoyen (sans compte)</option>
+            <option value="utilisateur">Utilisateur connecté</option>
+            <option value="agent">Agent</option>
+            <option value="admin">Administrateur</option>
+        </select>
+        <a href="../plan/index.html">Plan des écrans</a>
+    </div>
 
     <header>
-        <h1>REFUGE</h1>
-        <nav>
-            <a href="#">Alertes</a>
-            <a href="#">Connexion</a>
-            <a href="#">Agent / Admin</a>
-        </nav>
+        <a href="../accueil/index.html" class="logo">REFUGE</a>
+        <button type="button" id="btn-menu" class="btn-menu">Menu</button>
+        <nav id="menu"></nav>
     </header>
 
     <main>
-        
-        <section id="recherche">
-            <h2>Trouver un hébergement</h2>
-            <button type="button" id="btn-position">Utiliser ma position</button>
-            <form id="form-commune">
-                <label for="commune">Adresse ou commune</label>
-                <input type="text" id="commune" name="commune" placeholder="ex : Amiens">
-                <button type="submit">Rechercher</button>
-            </form>
-            <p id="message"></p>
-        </section>
+<section id="page-accueil">
+        <div class="accueil">
+            <div class="panneau">
+                <div class="bloc">
+                    <h2>Trouver un hébergement</h2>
+                    <button type="button" class="btn btn-principal" id="btn-position">Utiliser ma position</button>
+                    <form id="form-recherche">
+                        <label for="commune">Adresse ou commune</label>
+                        <input type="text" id="commune" list="liste-communes" placeholder="ex : Amiens">
+                        <datalist id="liste-communes"></datalist>
+                        <fieldset class="filtres">
+                            <legend>Besoins</legend>
+                            <label><input type="checkbox" id="f-pmr"> Accès PMR</label>
+                            <label><input type="checkbox" id="f-animaux"> Animaux acceptés</label>
+                            <label><input type="checkbox" id="f-resto"> Restauration</label>
+                        </fieldset>
+                        <button type="submit" class="btn">Rechercher</button>
+                    </form>
+                    <p id="message-recherche" class="message"></p>
+                </div>
 
-        
-        <section id="zone-carte">
-            <div id="carte"></div>
-            
-            <div id="legende"></div>
-        </section>
+                <div class="bloc">
+                    <h2 id="titre-liste">Centres ouverts</h2>
+                    <ul id="liste-centres" class="liste"></ul>
+                </div>
 
-        
-        <section id="liste">
-            <h2>Centres d'accueil</h2>
-            <ul id="liste-centres">
-                <li class="vide">Aucune recherche pour le moment.</li>
-            </ul>
-        </section>
+                <div class="bloc">
+                    <h2>Alertes de votre secteur</h2>
+                    <ul id="alertes-accueil" class="liste"></ul>
+                    <a href="../alertes/index.html">Toutes les alertes</a>
+                </div>
+            </div>
 
-       
-        <section id="fiche" hidden>
-            <h2 id="fiche-nom">Nom du centre</h2>
-            <div id="fiche-contenu"></div>
-        </section>
-
-        <section id="alertes">
-            <h2>Alertes de votre secteur</h2>
-            <ul id="liste-alertes">
-                <li class="vide">Aucune alerte.</li>
-            </ul>
-        </section>
+            <div class="bloc bloc-carte">
+                <div id="carte-accueil" class="carte carte-grande"></div>
+                <div class="legende">
+                    <span><i class="pastille ouvert"></i> Ouvert</span>
+                    <span><i class="pastille complet"></i> Complet</span>
+                    <span><i class="pastille ferme"></i> Fermé</span>
+                    <span><i class="pastille danger"></i> Zone d'incendie</span>
+                </div>
+            </div>
+        </div>
+    </section>
     </main>
 
     <footer>
-        <a href="#">Mentions légales</a> · <a href="#">Confidentialité</a>
+        <a href="../confidentialite/index.html">Mentions légales et confidentialité</a> · Données fictives
     </footer>
 
+    <div id="toast" class="toast" hidden></div>
+
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="app.js"></script>
+    <script src="../commun/donnees.js"></script>
+    <script src="../commun/commun.js"></script>
+    <script src="accueil.js"></script>
 </body>
 </html>
